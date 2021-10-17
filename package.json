@@ -1,0 +1,17 @@
+{
+  "name": "vue3-form-validation.wiki",
+  "version": "0.0.0",
+  "description": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JensDll/vue3-form-validation.wiki.git"
+  },
+  "keywords": [],
+  "author": {
+    "name": "jens",
+    "email": "jens@doellmann.com"
+  },
+  "dependencies": {
+    "prettier": "^2.4.1"
+  }
+}
