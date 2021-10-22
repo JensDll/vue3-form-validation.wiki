@@ -116,7 +116,7 @@ type Form = {
 }
 ```
 
-Below is a description of all the properties and their use case:
+Listed as follows is a description of all the properties and their use case:
 
 - `$uid` `{ number }` The unique id of this field. For dynamic forms, this can be used as the `key` attribute in `v-for`.
 - `$value` `{ any }` The current field's value. Intended to be used together with `v-model`.
@@ -130,6 +130,29 @@ Below is a description of all the properties and their use case:
 
 ### `$validate([options])`
 
-- `options` `{ object }` Validation options to use.
-  - `setTouched` `{ boolean }`
-  - `force` `{ boolean }`
+- `options` `{ object }` Options to use for validation.
+  - `setTouched` `{ boolean }` Set the field touched when called. Default: `true`.
+  - `force` `{ boolean }` Validate with the `force` flag set. Default: `true`.
+
+## `useValidation` exposes the following methods
+
+### `validateFields([options])`
+
+Validate all fields and return a `Promise` containing the resulting `formData`.
+
+- `options` `{ object }` Options to use for validation.
+  - `names` `{ string[] }` A list of field names to validate. Names are taken from the properties in the `formData`. Default: `undefined` meaning validate all.
+  - `predicate` `{ function }` A filter function to determine which values to keep in the resulting `formData`. Used like `Array.prototype.filter` but for objects. Default: `() => true` meaning keep all.
+    - `key` `{ string }` The current key.
+    - `value` `{ any }` The current value.
+    - `path` `{ string[] }` The current path.
+
+### `resetFields([formData])`
+
+Reset all fields to their default value or pass an object to set specific values.
+
+- `formData` `{ object }` `FormData` to set specific values. It has the same structure as the object passed to `useValidation`.
+
+#### Remarks
+
+It will not create any new fields that are not present in the `formData` initially.
