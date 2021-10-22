@@ -25,6 +25,8 @@ Start using `useValidation` in your components.
 
 # API
 
+At its core, this package exports one function `useValidation`, plus some type definitions for when using TypeScript.
+
 ```ts
 import { useValidation } from 'vue3-form-validation'
 
@@ -41,11 +43,11 @@ const {
 } = useValidation({})
 ```
 
-## `useValidation` takes the following parameters:
+## `useValidation` takes the following parameters
 
-- `formData` `{object}` The structure of your form data.
+- `formData` `{object}` The structure of your `formData`
 
-The form data object has a structure that is similar to any other object you would write for `v-model` data binding. The only difference being that together with every value you can provide rules to display validation errors. Let's look at an example how the structure of some form data can be converted to an object with the addition of rules:
+`FormData` has a structure similar to any other object you would write for `v-model` data binding, the only difference being that together with every property, you can provide rules to display validation errors. Let's look at an example, how rules can be added to some `formData`:
 
 ```ts
 const formData = {
@@ -76,20 +78,20 @@ const formData = {
 
 ```ts
 type Field<T> = {
-  $value: T
-  $rules?: Rule<T>[] // the list of rules is optional
+  $value: T | Ref<T>
+  $rules?: Rule<T>[]
 }
 ```
 
 ## `useValidation` exposes the following state
 
-- `form` `{object}` A transformed form data object.
-- `submitting` `{Ref<boolean>}` `True` during validation after calling `validateFields` when there were any rules that returned a `Promise`.
-- `validating` `{ComputedRef<boolean>}` `True` while there are any asynchronous rules that are executing.
+- `form` `{object}` A transformed `formData` object.
+- `submitting` `{Ref<boolean>}` `True` during validation after calling `validateFields` when there were rules that returned a `Promise`.
+- `validating` `{ComputedRef<boolean>}` `True` while the form has any pending rules.
 - `errors` `{ComputedRef<string[]>}` All current validation error messages.
-- `hasError` `{ComputedRef<boolean>}` `True` while there are any validation errors on the form.
+- `hasError` `{ComputedRef<boolean>}` `True` if the form has any error.
 
-`Form` is a reactive object with identical structure as the form data input but with added metadata to every field. All objects with a `$value` are converted to an object of the following type:
+`Form` is a reactive object with identical structure as the `formData` input but with added metadata to every field. All objects with a `$value` are converted to an object of the following type:
 
 ```ts
 type TransformedField<T> = {
@@ -105,7 +107,7 @@ type TransformedField<T> = {
 }
 ```
 
-Given the data of the previous example this would result in the structure below:
+Given the data of the previous example, this would result in the structure below:
 
 ```ts
 type Form = {
@@ -114,14 +116,14 @@ type Form = {
 }
 ```
 
-As you may have noticed, all of the properties are prefixed with the $ symbol, which is to distinguish them from other properties but also to avoid naming conflicts.
+Below is a description of all the properties and their use case:
 
-- `$uid` `{number}` The unique id of this field. Can be used as the `key` attribute in `v-for`.
+- `$uid` `{number}` The unique id of this field. For dynamic forms, this can be used as the `key` attribute in `v-for`.
 - `$value` `{any}` The current field's value. Intended to be used together with `v-model`.
 - `$errors` `{string[]}` List of validation error messages local to this field without `null` values.
-- `$rawErrors` `{(string | null)[]}` The field's raw error messages one for each rule and `null` if there is no error.
+- `$rawErrors` `{(string | null)[]}` The field's raw error messages, one for each rule and `null` if there is no error.
 - `$hasError` `{boolean}` `True` while there are any errors on this field.
-- `$validating` `{boolean}` `True` while there are any async rules validating.
-- `$touched` `{boolean}` `True` if this field has been touched. In most cases, this value should be set together with the `blur` event. Either through `$validate` or manually.
-- `$dirty` `{boolean}` `True` when the `$value` of this field has been changed at least once.
+- `$validating` `{boolean}` `True` while the field has any pending rules.
+- `$touched` `{boolean}` `True` if the field is touched. In most cases, this value should be set together with the `blur` event. Either through `$validate` or manually.
+- `$dirty` `{boolean}` `True` if the `$value` of this field has changed at least once.
 - `$validate` `{function}` Validate this field.
