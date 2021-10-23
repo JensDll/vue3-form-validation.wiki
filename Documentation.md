@@ -47,7 +47,7 @@ const {
 
 - `formData` `{object}` The structure of your `formData`
 
-`FormData` has a structure similar to any other object you would write for `v-model` data binding, the only difference being that together with every property, you can provide rules to display validation errors. Let's look at an example, how rules can be added to some `formData`:
+`FormData` has a structure that is similar to any other object you would write for `v-model` data binding. The only difference being that together with every property, you can provide rules to display validation errors. Let's look at an example:
 
 ```ts
 const formData = {
@@ -116,7 +116,7 @@ type Form = {
 }
 ```
 
-Listed as follows is a description of all the properties and their use case:
+Listed as follows are descriptions of all the properties and their use case:
 
 - `$uid` `{number}` The unique id of this field. For dynamic forms, this can be used as the `key` attribute in `v-for`
 - `$value` `{any}` The current field's value. Intended to be used together with `v-model`
@@ -150,8 +150,8 @@ Validate all fields.
     - Default: `undefined`. Meaning validate all
   - `predicate` `{function}` A filter function to determine which values to keep in the resulting `formData`. Used like `Array.prototype.filter` but for objects
     - Default: `() => true`. Meaning keep all
-- Returns: `{Promise}` containing the resulting `formData`
-- Throws: `{ValidationError}` when there were any failing rules
+- Returns: `{Promise}` A `Promise` containing the resulting `formData`
+- Throws: `{Error}` An `Error` of type `ValidationError` when there were any failing rules
 
 #### `predicate([iteratorResult])`
 
@@ -188,3 +188,5 @@ Objects with a `$value` property are transformed, as seen above.
 Removes a property from the `formData`.
 
 - `path` `{(string | number)[]}` The path to the property to remove
+
+# Writing Rules
