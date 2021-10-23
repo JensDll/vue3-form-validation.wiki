@@ -152,26 +152,20 @@ Validate all fields.
     - Default\
       `undefined`\
       Meaning validate all
-  - `predicate` `{function}` A filter function to determine which values to keep in the resulting `formData`
+  - `predicate` `{function}` A filter function to determine which values to keep in the resulting `formData`. Used like `Array.prototype.filter` but for objects
     - Default\
       `() => true`\
       Meaning keep all
 - Returns: `{Promise}` A `Promise` containing the resulting `formData`
 - Throws: `{ValidationError}` An `Error` when there were any failing rules
 
-### `predicate([iteratorResult])`
+#### `predicate([iteratorResult])`
 
 - `iteratorResult` `{object}`
   - `key` `{string}` The current key
   - `value` `{any}` The current value
   - `path` `{string[]}` The current path in the object
 - Returns: `{any}` Return anything or `true` if the value should be kept
-
-#### Remarks
-
-Used like `Array.prototype.filter` but for objects
-
----
 
 ### `resetFields([formData])`
 
@@ -204,3 +198,40 @@ Removes a property from the `formData`.
 - `path` `{(string | number)[]}` The path of the property to remove
 
 # Writing Rules
+
+Rules are functions that should return a string when the validation fails. They can be written purely as a function or together with a `key` property in an object. They can also return a `Promise` when you have a rule that requires asynchronous code:
+
+```ts
+const { form } = useValidation({
+  name: {
+    $value: '',
+    // Here we use a simple rule.
+    // If name does not contain a value it will return the error message.
+    $rules: [name => name.length === 0 && 'Please enter your name']
+  },
+  password: {
+    $value: '',
+    // Here we use a keyed rule. Keyed rules will be executed together.
+    // As arguments it will receive both password as well as confirmPassword
+    // because they share the same key value (pw).
+    // If both do not match return the error message.
+    $rules: [
+      {
+        key: 'pw',
+        rule: (password, confirmPassword) =>
+          password !== confirmPassword && 'Passwords do not match'
+      }
+    ]
+  },
+  confirmPassword: {
+    $value: '',
+    $rules: [
+      {
+        key: 'pw',
+        rule: (password, confirmPassword) =>
+          password !== confirmPassword && 'Passwords do not match'
+      }
+    ]
+  }
+})
+```
