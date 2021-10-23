@@ -199,22 +199,21 @@ Removes a property from the `formData`.
 
 # Writing Rules
 
-Rules are functions that should return a string when the validation fails. They can be written purely as a function or together with a `key` property in an object. They can also return a `Promise` when you have a rule that requires asynchronous code:
+Rules are functions that should return a string when the validation fails. They can be written purely as a function or together with a `key` property in an object. They can also return a `Promise` when you have a rule that requires asynchronous code. Here is an example:
 
 ```ts
 const { form } = useValidation({
   name: {
     $value: '',
-    // Here we use a simple rule.
-    // If name does not contain a value it will return the error message.
+    // If name does not contain a value, return the error message.
     $rules: [name => name.length === 0 && 'Please enter your name']
   },
   password: {
     $value: '',
-    // Here we use a keyed rule. Keyed rules will be executed together.
-    // As arguments it will receive both password as well as confirmPassword
-    // because they share the same key value (pw).
-    // If both do not match return the error message.
+    // Keyed rules will be executed together.
+    // As arguments, it will receive both password as well as confirmPassword
+    // because they share the same key (pw).
+    // If both do not match, return the error message.
     $rules: [
       {
         key: 'pw',
@@ -235,3 +234,7 @@ const { form } = useValidation({
   }
 })
 ```
+
+> ℹ️ Keyed Rules will only be called after all connected fields have been touched.
+> This will prevent overly aggressive error messages where the user did not have time
+> to interact with all the validated inputs yet.
