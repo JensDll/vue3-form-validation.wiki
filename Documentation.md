@@ -134,9 +134,11 @@ Validate the rules of this field.
 
 - `options` `{object}` Options to use for validation
   - `setTouched` `{boolean}` Set the field touched when called
-    - Default: `true`
+    - Default\
+      `true`
   - `force` `{boolean}` Validate with the `force` flag set
-    - Default: `true`
+    - Default\
+      `true`
 - Returns: `{void}`
 
 ## `useValidation` exposes the following methods
@@ -147,9 +149,13 @@ Validate all fields.
 
 - `options` `{object}` Options to use for validation.
   - `names` `{string[]}` A list of field names to validate. Names are taken from the properties in the `formData`
-    - Default: `undefined`. Meaning validate all
+    - Default\
+      `undefined`\
+      Meaning validate all
   - `predicate` `{function}` A filter function to determine which values to keep in the resulting `formData`. Used like `Array.prototype.filter` but for objects
-    - Default: `() => true`. Meaning keep all
+    - Default\
+      `() => true`\
+      Meaning keep all
 - Returns: `{Promise}` A `Promise` containing the resulting `formData`
 - Throws: `{Error}` An `Error` of type `ValidationError` when there were any failing rules
 
@@ -166,7 +172,9 @@ Validate all fields.
 Reset all fields to their default value or pass an object to set specific values.
 
 - `formData` `{ object }` `FormData` to set specific values. It has the same structure as the object passed to `useValidation`
-  - Default: `undefined`. Meaning use the default values
+  - Default\
+    `undefined`\
+     Meaning use the default values
 
 #### Remarks
 
@@ -174,7 +182,7 @@ It will not create any new fields that are not present in the `formData` initial
 
 ### `add(path, value)`
 
-Adds one or more new properties to the `formData`.
+Adds a new properties to the `formData`.
 
 - `path` `{(string | number)[]}` A path where the new data is added
 - `value` `{any}` The data to add
