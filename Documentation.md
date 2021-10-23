@@ -152,20 +152,26 @@ Validate all fields.
     - Default\
       `undefined`\
       Meaning validate all
-  - `predicate` `{function}` A filter function to determine which values to keep in the resulting `formData`. Used like `Array.prototype.filter` but for objects
+  - `predicate` `{function}` A filter function to determine which values to keep in the resulting `formData`
     - Default\
       `() => true`\
       Meaning keep all
 - Returns: `{Promise}` A `Promise` containing the resulting `formData`
-- Throws: `{Error}` An `Error` of type `ValidationError` when there were any failing rules
+- Throws: `{ValidationError}` An `Error` when there were any failing rules
 
-#### `predicate([iteratorResult])`
+### `predicate([iteratorResult])`
 
 - `iteratorResult` `{object}`
   - `key` `{string}` The current key
   - `value` `{any}` The current value
   - `path` `{string[]}` The current path in the object
-- Returns: `{any}` Return `true` if the value should be kept
+- Returns: `{any}` Return anything or `true` if the value should be kept
+
+#### Remarks
+
+Used like `Array.prototype.filter` but for objects
+
+---
 
 ### `resetFields([formData])`
 
@@ -195,6 +201,6 @@ Objects with a `$value` property are transformed, as seen above.
 
 Removes a property from the `formData`.
 
-- `path` `{(string | number)[]}` The path to the property to remove
+- `path` `{(string | number)[]}` The path of the property to remove
 
 # Writing Rules
