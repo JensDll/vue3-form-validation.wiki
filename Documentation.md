@@ -205,16 +205,25 @@ Rules are functions that should return a string when the validation fails. They 
 const { form } = useValidation({
   name: {
     $value: '',
-    // If name does not contain a value, return the error message.
-    $rules: [name => name.length === 0 && 'Please enter your name']
+
+    $rules: [
+      /**
+       *  This is a simple rule.
+       *  If name does not exist, return the error message.
+       */
+      name => name.length === 0 && 'Please enter your name'
+    ]
   },
   password: {
     $value: '',
-    // Keyed rules will be executed together.
-    // As arguments, it will receive both password as well as confirmPassword
-    // because they share the same key (pw).
-    // If both do not match, return the error message.
     $rules: [
+      /**
+       *  This is a keyed rule.
+       *  Keyed rules will be executed together. It will receive both
+       *  password as well as confirmPassword as arguments
+       *  because they share the same key 'pw'.
+       *  If both do not match, return the error message.
+       */
       {
         key: 'pw',
         rule: (password, confirmPassword) =>
@@ -238,3 +247,39 @@ const { form } = useValidation({
 > ℹ️ Keyed Rules will only be called after all connected fields have been touched.
 > This will prevent overly aggressive error messages where the user did not have time
 > to interact with all the validated inputs yet.
+
+General purpose rule can be written once and then imported as needed.
+This can reduce duplication for common validation use cases.
+Take the following example:
+
+```ts
+const rules = {
+  required: msg => x => !x && msg,
+  min: min => msg => x => x.length >= min || msg,
+  max: max => msg => x => x.length <= max || msg,
+  minMax: (min, max) => msg => x => (min <= x.length && x.length <= max) || msg,
+  email: msg => x => /\S+@\S+\.\S+/.test(x) || msg,
+  equal:
+    msg =>
+    (...xs) =>
+      xs.every(x => x === xs[0]) || msg
+}
+```
+
+And then in a component:
+
+```ts
+useValidation({
+  field: {
+    $value: '',
+    $rules: [
+      rules.required('Error message'),
+      rules.min(1)('Error message'),
+      rules.max(15)('Error message'),
+      rules.minMax(1, 15)('Error message'),
+      rules.email('Error message'),
+      rules.equal('Error message')
+    ]
+  }
+})
+```
