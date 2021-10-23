@@ -131,8 +131,10 @@ Listed as follows is a description of all the properties and their use case:
 ### `$validate([options])`
 
 - `options` `{ object }` Options to use for validation.
-  - `setTouched` `{ boolean }` Set the field touched when called. Default: `true`.
-  - `force` `{ boolean }` Validate with the `force` flag set. Default: `true`.
+  - `setTouched` `{ boolean }` Set the field touched when called.
+    - Default: `true`.
+  - `force` `{ boolean }` Validate with the `force` flag set.
+    - Default: `true`.
 
 ## `useValidation` exposes the following methods
 
@@ -141,11 +143,12 @@ Listed as follows is a description of all the properties and their use case:
 Validate all fields and return a `Promise` containing the resulting `formData`.
 
 - `options` `{ object }` Options to use for validation.
-  - `names` `{ string[] }` A list of field names to validate. Names are taken from the properties in the `formData`. Default: `undefined` meaning validate all.
-  - `predicate` `{ function }` A filter function to determine which values to keep in the resulting `formData`. Used like `Array.prototype.filter` but for objects. Default: `() => true` meaning keep all.
-    - `key` `{ string }` The current key.
-    - `value` `{ any }` The current value.
-    - `path` `{ string[] }` The current path.
+  - `names` `{ string[] }` A list of field names to validate. Names are taken from the properties in the `formData`.
+    - Default: `undefined`. Meaning validate all.
+  - `predicate` `{ function }` A filter function to determine which values to keep in the resulting `formData`. Used like `Array.prototype.filter` but for objects.
+    - Default: `() => true`. Meaning keep all.
+
+### `predicate([iteratorResults])`
 
 ### `resetFields([formData])`
 
