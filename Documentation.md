@@ -23,7 +23,7 @@ app.use(validation)
 
 Start using `useValidation` in your components.
 
-# API
+# API Reference
 
 At its core, this package exports one function `useValidation`, plus some type definitions for when using TypeScript.
 
@@ -245,8 +245,8 @@ const { form } = useValidation({
 ```
 
 > ℹ️ Keyed Rules will only be called after all connected fields have been touched.
-> This will prevent overly aggressive error messages where the user did not have time
-> to interact with all the validated inputs yet.
+> This will prevent overly aggressive error messages where the user did not have time yet
+> to interact with all the validated inputs.
 
 General purpose rule can be written once and then imported as needed.
 This can reduce duplication for common validation use cases.
@@ -282,4 +282,34 @@ useValidation({
     ]
   }
 })
+```
+
+# Validation Behavior
+
+Rules can be extended with validation behavior to customize how the validation should operate.
+This is done through `ValidationBehaviorFunctions` (`VBF`). By default, `useValidation` will try
+to execute every field's rule whenever the `$value` property changes. This is where `VBFs` come into play.
+The following flow diagram outlines the validation steps:
+
+```text
+              ┌──────────────────────────────────────────────┐
+              │ The watcher for $value has detected a change │
+              │ or the $validate method was called           │
+              └───────────────────────┬──────────────────────┘
+                                      │
+                                      ▼
+              ┌─────────────────────────────────────────────────────────────────┐
+              │ Invoke the paired VBF of every rule,                            │
+              │ passing some information about how the validation was triggered │
+              └───────────────────────┬─────────────────────────────────────────┘
+                                      │
+                                      ▼
+           ┌─────┐       ┌──────────────────────────┐       ┌────┐
+           │ YES │◄──────┤ Did the VBF return true? ├──────►│ NO │
+           └──┬──┘       └──────────────────────────┘       └──┬─┘
+              │                                                │
+              ▼                                                ▼
+┌─────────────────────────┐                             ┌────────────┐
+│ Execute the paired rule │                             │ Do nothing │
+└─────────────────────────┘                             └────────────┘
 ```
