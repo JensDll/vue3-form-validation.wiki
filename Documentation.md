@@ -289,23 +289,23 @@ useValidation({
 Rules can be extended with validation behavior to customize how the validation should operate.
 This is done through `ValidationBehaviorFunctions` (`VBF`). By default, `useValidation` will try
 to execute every field's rule whenever the `$value` property changes. This is where `VBFs` come into play.
-The following flow diagram outlines the validation steps:
+The following diagram summarizes the validation steps:
 
 ```text
-              ┌──────────────────────────────────────────────┐
-              │ The watcher for $value has detected a change │
-              │ or the $validate method was called           │
-              └───────────────────────┬──────────────────────┘
+               ┌──────────────────────────────────────────────┐
+               │ The watcher for $value has detected a change │
+               │ or the $validate method was called           │
+               └──────────────────────┬───────────────────────┘
                                       │
                                       ▼
-              ┌─────────────────────────────────────────────────────────────────┐
-              │ Invoke the paired VBF of every rule,                            │
-              │ passing some information about how the validation was triggered │
-              └───────────────────────┬─────────────────────────────────────────┘
+      ┌─────────────────────────────────────────────────────────────────┐
+      │ Invoke the paired VBF of every rule,                            │
+      │ passing some information about how the validation was triggered │
+      └───────────────────────────────┬─────────────────────────────────┘
                                       │
                                       ▼
            ┌─────┐       ┌──────────────────────────┐       ┌────┐
-           │ YES │◄──────┤ Did the VBF return true? ├──────►│ NO │
+           │ YES ├───────┤ Did the VBF return true? ├───────┤ NO │
            └──┬──┘       └──────────────────────────┘       └──┬─┘
               │                                                │
               ▼                                                ▼
