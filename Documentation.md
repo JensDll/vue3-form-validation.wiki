@@ -182,7 +182,7 @@ It will not create any new fields that are not present in the `formData` initial
 
 ### `add(path, value)`
 
-Adds a new properties to the `formData`.
+Adds a new property to the `formData`.
 
 - `path` `{(string | number)[]}` A path where the new data is added
 - `value` `{any}` The data to add
@@ -312,4 +312,55 @@ The following diagram summarizes the validation steps:
 ┌─────────────────────────┐                             ┌────────────┐
 │ Execute the paired rule │                             │ Do nothing │
 └─────────────────────────┘                             └────────────┘
+```
+
+### `VBF(validationBehaviorInfo)`
+
+Used to customize the validation behavior.
+
+- `validationBehaviorInfo` `{object}`
+  - `hasError` `{boolean}` `True` if the paired rule of this behavior has an error
+  - `touched` `{boolean}` The touched state of the field
+  - `dirty` `{boolean}` The dirty state of the field
+  - `force` `{boolean}` `True` if the validation was triggered with the `force` flag (see `$validate`)
+  - `submit` `{boolean}` `True` if the validation was triggered by `validateFields`
+  - `value` `{any}` The `$value` of the field
+- Returns: `{any}` Return `true` if the validation should be triggered
+
+Combining these options gives flexibility on how rules are executed. Its common to have
+shared validation behavior across different inputs. General purpose `VBFs`
+can be registered globally in `createValidation`, here is an example:
+
+```ts
+const validation = createValidation({
+  defaultValidationBehavior: 'lazier',
+  validationBehavior: {
+    aggressive: () => true,
+    lazy: ({ touched }) => touched,
+    lazier: ({ force, touched, submit, hasError }) =>
+      force || submit || (touched && hasError),
+    submit: ({ submit, hasError }) => submit || hasError
+  }
+})
+
+app.use(validation)
+```
+
+Every `VBF` is assigned a `string`, and a default behavior is given. In `useValidation` they can be passed
+alongside the rule:
+
+```ts
+useValidation({
+  field: {
+    $value: '',
+    $rules: [
+      // This will use the default validation behavior
+      rules.required('Error message'),
+      // Only call this on submit and afterwards if there is an error
+      ['submit', rules.min(1)('Error message')],
+      // Or pass a VBF directly instead of using a string
+      [({ force }) => !force, rules.max(15)('Error message')]
+    ]
+  }
+})
 ```
