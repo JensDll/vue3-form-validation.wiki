@@ -478,8 +478,8 @@ Either in a global definition file `global.d.ts`:
 
 ```ts
 interface UseValidation_CustomValidationBehaviorFunctions {
-  force: any
   change: any
+  force: any
 }
 ```
 
@@ -488,8 +488,8 @@ Or inside a `declare global` block within a module, e.g. `main.ts` of a Vue app:
 ```ts
 declare global {
   interface UseValidation_CustomValidationBehaviorFunctions {
-    force: any
     change: any
+    force: any
   }
 }
 ```
@@ -512,8 +512,8 @@ createValidation({
   defaultValidationBehavior: 'lazier',
   validationBehavior: {
     // Define the implementation here
-    force: ({ force, submit }) => force || submit,
-    change: ({ force }) => !force
+    change: ({ force }) => !force,
+    force: ({ force, submit }) => force || submit
   }
 })
 ```
