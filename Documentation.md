@@ -202,7 +202,7 @@ Removes a property from the `formData`.
 Rules are functions that should return a string when the validation fails. They can be written purely as a function or together with a `key` property in an object. They can also return a `Promise` when you have a rule that requires asynchronous code. Here is an example:
 
 ```ts
-const { form } = useValidation({
+useValidation({
   name: {
     $value: '',
     $rules: [
@@ -247,9 +247,9 @@ const { form } = useValidation({
 > This will prevent overly aggressive error messages where the user did not have time yet
 > to interact with all the validated inputs.
 
-General purpose rule can be written once and then imported as needed.
-This can reduce duplication for common validation use cases.
-Take the following example:
+General purpose rules can be written once and then imported as needed.
+This will reduce duplication for common validation use cases.
+Take the following rules:
 
 ```ts
 const rules = {
@@ -376,7 +376,8 @@ Do not validate until the field is touched (for example, `onBlur`) and afterward
 
 ### `Lazier`
 
-Like `lazy`, but the validation is only aggressive until the error is resolved. Afterwards, the behavior goes back to being `lazy`.
+Like `lazy`, but the validation is only aggressive until the error is resolved.
+Afterwards, the behavior goes back to being `lazy`.
 
 ### `Submit`
 
@@ -387,7 +388,7 @@ Other useful `VBFs` might include:
 ### `Change`
 
 ```ts
-const change = ({ force, submit }) => !force
+const change = ({ force }) => !force
 ```
 
 Only trigger validation on change of `$value` but not after calling `$validate`.
@@ -432,3 +433,110 @@ server calls but still give frequent feedback.
 > ⚠️ Use debounce only for async rules.
 
 # TypeScript Support
+
+To get type inference inside of `useValidation` you need to define the structure of your `formData`
+upfront and pass it as the generic parameter `FormData`.
+A field needs to annotated by the `Field` type:
+
+```ts
+type FormData = {
+  field: Field<string>
+}
+
+useValidation<FormData>({
+  field: {
+    $value: '',
+    $rules: []
+  }
+})
+```
+
+Fields can have arbitrary properties.
+These are passed as the second generic argument to `Field` in `object` form:
+
+```ts
+type FormData = {
+  field: Field<string, { extra: string; stuff: number }>
+}
+
+const { form } = useValidation<FormData>({
+  field: {
+    $value: '',
+    $rules: [],
+    extra: 'foo',
+    stuff: 42
+  }
+})
+
+form.field.extra // 'foo'
+form.field.stuff // 42
+```
+
+To extend the default `VBFs` there is a global `interface` that needs to be defined.
+
+Either in a global definition file `global.d.ts`:
+
+```ts
+interface UseValidation_CustomValidationBehaviorFunctions {
+  force: any
+  change: any
+}
+```
+
+Or inside a `declare global` block within a module, e.g. `main.ts` of a Vue app:
+
+```ts
+declare global {
+  interface UseValidation_CustomValidationBehaviorFunctions {
+    force: any
+    change: any
+  }
+}
+```
+
+The keys of the `interface` are appending to the default validation behavior string
+and need to be implemented in `createValidation`:
+
+```ts
+type DefaultValidationBehaviorString =
+  | 'aggressive'
+  | 'lazy'
+  | 'lazier'
+  | 'submit'
+
+type ValidationBehaviorString =
+  | DefaultValidationBehaviorString
+  | keyof UseValidation_CustomValidationBehaviorFunctions
+
+createValidation({
+  defaultValidationBehavior: 'lazier',
+  validationBehavior: {
+    // Define the implementation here
+    force: ({ force, submit }) => force || submit,
+    change: ({ force }) => !force
+  }
+})
+```
+
+## Caveats
+
+The parameter type for inline `VBFs` can not be inferred:
+
+```ts
+type FormData = {
+  field: Field<string>
+}
+
+const { form } = useValidation<FormData>({
+  field: {
+    $value: '',
+    $rules: [
+      [
+        // Annotation is necessary here
+        (info: ValidationBehaviorInfo) => !info.force,
+        () => 'Error message'
+      ]
+    ]
+  }
+})
+```
