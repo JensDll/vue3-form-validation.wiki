@@ -205,13 +205,12 @@ Rules are functions that should return a string when the validation fails. They 
 const { form } = useValidation({
   name: {
     $value: '',
-
     $rules: [
       /**
        *  This is a simple rule.
        *  If name does not exist, return the error message.
        */
-      name => name.length === 0 && 'Please enter your name'
+      name => !name && 'Please enter your name'
     ]
   },
   password: {
@@ -431,3 +430,5 @@ access to some external resource like an API to reduce the number of
 server calls but still give frequent feedback.
 
 > ⚠️ Use debounce only for async rules.
+
+# TypeScript Support
