@@ -528,7 +528,7 @@ type FormData = {
   field: Field<string>
 }
 
-const { form } = useValidation<FormData>({
+useValidation<FormData>({
   field: {
     $value: '',
     $rules: [
