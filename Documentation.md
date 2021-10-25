@@ -369,7 +369,7 @@ useValidation({
 ### `Aggressive`
 
 The validation will trigger on change of `$value`,
-after `validateFields`, and after calling `$validate`.
+after calling `validateFields`, and after `$validate`.
 
 ### `Lazy`
 
@@ -437,7 +437,7 @@ server calls but still give frequent feedback.
 
 To get type inference inside of `useValidation` you need to define the structure of your `formData`
 upfront and pass it as the generic parameter `FormData`.
-A field needs to annotated by the `Field` type:
+Fields needs to be annotated by the `Field` type:
 
 ```ts
 type FormData = {
