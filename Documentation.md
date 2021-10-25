@@ -368,11 +368,12 @@ useValidation({
 
 ### `Aggressive`
 
-The validation will trigger on every change of `$value` and after calling `$validate`.
+The validation will trigger on change of `$value`,
+after `validateFields`, and after calling `$validate`.
 
 ### `Lazy`
 
-Do not validate until the field is touched (for example, `onBlur`) and afterwards be aggressive.
+Do not validate until the field is touched and afterwards be aggressive.
 
 ### `Lazier`
 
@@ -391,7 +392,7 @@ Other useful `VBFs` might include:
 const change = ({ force }) => !force
 ```
 
-Only trigger validation on change of `$value` but not after calling `$validate`.
+Only trigger validation on change of `$value`, `validateFields`, but not after calling `$validate`.
 
 ### `Force`
 
@@ -404,8 +405,8 @@ Only validate after calling `$validate` or `validateFields`.
 ## Debounce the execution of a rule
 
 Rules can be extended further by adding a debounce duration.
-This will delay invoking `rule` until after `duration` milliseconds have elapsed.
-Were the rule to be called again in this time frame, only the last attempt is
+It will delay invoking `rule` until after `duration` milliseconds have elapsed.
+Were the rule to be called again in that time frame, only the last attempt is
 considered. Take the following example:
 
 ```ts
@@ -483,7 +484,7 @@ interface UseValidation_CustomValidationBehaviorFunctions {
 }
 ```
 
-Or inside a `declare global` block within a module, e.g. `main.ts` of a Vue app:
+Or inside a `declare global` block within a module, e.g. `main.ts` of your Vue app:
 
 ```ts
 declare global {
