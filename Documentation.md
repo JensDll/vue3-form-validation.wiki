@@ -321,7 +321,7 @@ Used to customize the validation behavior.
   - `hasError` `{boolean}` `True` if the paired rule of this behavior has an error
   - `touched` `{boolean}` The touched state of the field
   - `dirty` `{boolean}` The dirty state of the field
-  - `force` `{boolean}` `True` if the validation was triggered with the `force` flag (see `$validate`)
+  - `force` `{boolean}` `True` if the validation was triggered with the `force` flag (see [`$validate`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#validateoptions))
   - `submit` `{boolean}` `True` if the validation was triggered by `validateFields`
   - `value` `{any}` The `$value` of the field
 - Returns: `{any}` Return `true` if the validation should be triggered
