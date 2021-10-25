@@ -329,7 +329,7 @@ Used to customize the validation behavior.
 
 Combining these options gives flexibility on how rules are executed. Its common to have
 shared validation behavior across different inputs. General purpose `VBFs`
-can be registered globally in `createValidation`, here is an example:
+can be registered globally in `createValidation`:
 
 ```ts
 const validation = createValidation({
@@ -346,7 +346,7 @@ const validation = createValidation({
 app.use(validation)
 ```
 
-Every `VBF` is assigned a `string`, and a default behavior is given. In `useValidation` they can be passed
+Every `VBF` is assigned a `string`, and a default validation behavior is given. In `useValidation` they can be passed
 alongside the rule:
 
 ```ts
@@ -364,3 +364,70 @@ useValidation({
   }
 })
 ```
+
+`Aggressive`, `lazy`, `lazier`, and `submit` are available by default but can be overwritten.
+
+### `Aggressive`
+
+The validation will trigger on every change of `$value` and after calling `$validate`.
+
+### `Lazy`
+
+Do not validate until the field is touched (for example, `onBlur`) and afterwards be aggressive.
+
+### `Lazier`
+
+Like `lazy`, but the validation is only aggressive until the error is resolved. Afterwards, the behavior goes back to being `lazy`.
+
+### `Submit`
+
+The validation is first triggered after calling `validateFields` and then only if there is an error.
+
+Other useful `VBFs` might include:
+
+### `Change`
+
+```ts
+const change = ({ force, submit }) => !force
+```
+
+Only trigger validation on change of `$value` but not after calling `$validate`.
+
+### `Force`
+
+```ts
+const force = ({ force, submit }) => force || submit
+```
+
+Only validate after calling `$validate` or `validateFields`.
+
+## Debounce the execution of a rule
+
+Rules can be extended further by adding a debounce duration.
+This will delay invoking `rule` until after `duration` milliseconds have elapsed.
+Were the rule to be called again in this time frame, only the last attempt is
+considered. Take the following example:
+
+```ts
+useValidation({
+  name: {
+    $value: '',
+    $rules: [
+      [
+        'change', // Will be validated frequently
+        name => {
+          // Query some API to see if the name is available
+        },
+        200 // A debounce duration of 200 ms
+      ]
+    ]
+  }
+})
+```
+
+Debouncing a rule is useful for reducing the frequency in which
+it is executed. It makes sense for async rules that require
+access to some external resource like an API to reduce the number of
+server calls but still give frequent feedback.
+
+> ⚠️ Use debounce only for async rules.
