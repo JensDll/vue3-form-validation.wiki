@@ -435,9 +435,9 @@ server calls but still give frequent feedback.
 
 # TypeScript Support
 
-To get type inference inside of `useValidation` you need to define the structure of your `formData`
+For type inference inside of `useValidation` make sure to define the structure of your `formData`
 upfront and pass it as the generic parameter `FormData`.
-Fields needs to be annotated by the `Field` type:
+Fields have to be annotated by the `Field` type:
 
 ```ts
 type FormData = {
@@ -453,7 +453,7 @@ useValidation<FormData>({
 ```
 
 Fields can have arbitrary properties.
-These are passed as the second generic argument to `Field` in `object` form:
+These are passed as the second generic argument to `Field` in object form:
 
 ```ts
 type FormData = {
