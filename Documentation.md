@@ -322,7 +322,7 @@ Used to customize the validation behavior.
   - `touched` `{boolean}` The touched state of the field
   - `dirty` `{boolean}` The dirty state of the field
   - `force` `{boolean}` `True` if the validation was triggered with the `force` flag (see [`$validate`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#validateoptions))
-  - `submit` `{boolean}` `True` if the validation was triggered by [`validateFields`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#usevalidation-exposes-the-following-state)
+  - `submit` `{boolean}` `True` if the validation was triggered by [`validateFields`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#validatefieldsoptions)
   - `value` `{any}` The `$value` of the field
 - Returns: `{any}` Return `true` if the validation should be triggered
 
