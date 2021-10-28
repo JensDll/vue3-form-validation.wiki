@@ -136,7 +136,7 @@ Validate the rules of this field.
   - `setTouched` `{boolean}` Set the field touched when called
     - Default\
       `true`
-  - `force` `{boolean}` Validate with the `force` flag set
+  - `force` `{boolean}` Validate with the `force` flag set (see [validation behavior](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#validation-behavior))
     - Default\
       `true`
 - Returns: `{void}`
@@ -189,7 +189,7 @@ Adds a new property to the `formData`.
 
 #### Remarks
 
-Objects with a `$value` property are transformed, as seen above.
+Objects with a `$value` property are transformed, as seen [above](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#usevalidation-exposes-the-following-state).
 
 ### `remove(path)`
 
@@ -247,7 +247,7 @@ useValidation({
 > This will prevent overly aggressive error messages where the user did not have time yet
 > to interact with all the validated inputs.
 
-General purpose rules can be written once and then imported as needed.
+General-purpose rules can be written once and then imported as needed.
 This will reduce duplication for common validation use cases.
 Take the following rules:
 
@@ -322,7 +322,7 @@ Used to customize the validation behavior.
   - `touched` `{boolean}` The touched state of the field
   - `dirty` `{boolean}` The dirty state of the field
   - `force` `{boolean}` `True` if the validation was triggered with the `force` flag (see [`$validate`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#validateoptions))
-  - `submit` `{boolean}` `True` if the validation was triggered by `validateFields`
+  - `submit` `{boolean}` `True` if the validation was triggered by [`validateFields`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#usevalidation-exposes-the-following-state)
   - `value` `{any}` The `$value` of the field
 - Returns: `{any}` Return `true` if the validation should be triggered
 
