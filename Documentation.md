@@ -47,7 +47,7 @@ const {
 
 - `formData` `{object}` The structure of your `formData`
 
-`FormData` has a structure that is similar to any other object you would write for `v-model` data binding. The only difference being that together with every property, you can provide rules to display validation errors. Let's look at an example:
+`FormData` has a structure similar to any other object you would write for `v-model` data binding, the only difference being that together with every property, you can provide rules to display validation errors. Let's look at an example:
 
 ```ts
 const formData = {
@@ -86,7 +86,7 @@ type Field<T> = {
 ## `useValidation` exposes the following state
 
 - `form` `{object}` A transformed `formData` object
-- `submitting` `{Ref<boolean>}` `True` during validation after calling `validateFields` when there were rules that returned a `Promise`
+- `submitting` `{Ref<boolean>}` `True` during validation after calling `validateFields` when there were rules returning a `Promise`
 - `validating` `{ComputedRef<boolean>}` `True` while the form has any pending rules
 - `errors` `{ComputedRef<string[]>}` All current validation error messages
 - `hasError` `{ComputedRef<boolean>}` `True` if the form has any error
@@ -107,7 +107,7 @@ type TransformedField<T> = {
 }
 ```
 
-Given the data of the previous example, this would result in the structure below:
+Given the data of the previous example, that would result in the structure below:
 
 ```ts
 type Form = {
@@ -118,19 +118,17 @@ type Form = {
 
 Listed as follows are descriptions of all the properties and their use case:
 
-- `$uid` `{number}` The unique id of this field. For dynamic forms, this can be used as the `key` attribute in `v-for`
+- `$uid` `{number}` The unique id of the field. For dynamic forms, this can be used as the `key` attribute in `v-for`
 - `$value` `{any}` The current field's value. Intended to be used together with `v-model`
-- `$errors` `{string[]}` A list of validation error messages local to this field without `null` values
+- `$errors` `{string[]}` A list of validation error messages local to the field without `null` values
 - `$rawErrors` `{(string | null)[]}` The field's raw error messages one for each rule and `null` if there is no error
-- `$hasError` `{boolean}` `True` while there are any errors on this field
+- `$hasError` `{boolean}` `True` while the field has any errors
 - `$validating` `{boolean}` `True` while the field has any pending rules
 - `$touched` `{boolean}` `True` if the field is touched. In most cases, this value should be set together with the `blur` event. Either through `$validate` or manually
-- `$dirty` `{boolean}` `True` if the `$value` of this field has changed at least once
-- `$validate` `{function}` Validate this field
+- `$dirty` `{boolean}` `True` if the `$value` of the field has changed at least once
+- `$validate` `{function}` Validate the field
 
 ### `$validate([options])`
-
-Validate the rules of this field.
 
 - `options` `{object}` Options to use for validation
   - `setTouched` `{boolean}` Set the field touched when called
@@ -178,7 +176,7 @@ Reset all fields to their default value or pass an object to set specific values
 
 #### Remarks
 
-It will not create any new fields that are not present in the `formData` initially.
+It will not create any new fields not present in the `formData` initially.
 
 ### `add(path, value)`
 
@@ -189,7 +187,7 @@ Adds a new property to the `formData`.
 
 #### Remarks
 
-Objects with a `$value` property are transformed, as seen [above](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#usevalidation-exposes-the-following-state).
+Objects with a `$value` property are transformed, as [seen above](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#usevalidation-exposes-the-following-state).
 
 ### `remove(path)`
 
@@ -287,7 +285,7 @@ useValidation({
 
 Rules can be extended with validation behavior to customize how the validation should operate.
 This is done through `ValidationBehaviorFunctions` (`VBF`). By default, `useValidation` will try
-to execute every field's rule whenever the `$value` property changes. This is where `VBFs` come into play.
+to execute every field's rule whenever the `$value` property changes. That is where `VBFs` come into play.
 The following diagram summarizes the validation steps:
 
 ```text
@@ -419,7 +417,7 @@ useValidation({
         name => {
           // Query some API to see if the name is available
         },
-        200 // A debounce duration of 200 ms
+        300 // A debounce duration of 300 ms
       ]
     ]
   }
