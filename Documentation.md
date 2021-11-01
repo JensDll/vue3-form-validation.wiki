@@ -86,7 +86,7 @@ type Field<T> = {
 ## `useValidation` exposes the following state
 
 - `form` `{object}` A transformed `formData` object
-- `submitting` `{Ref<boolean>}` `True` during validation after calling `validateFields` when there were rules returning a `Promise`
+- `submitting` `{Ref<boolean>}` `True` during validation after calling [`validateFields`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#validatefieldsoptions) when there were rules returning a `Promise`
 - `validating` `{ComputedRef<boolean>}` `True` while the form has any pending rules
 - `errors` `{ComputedRef<string[]>}` All current validation error messages
 - `hasError` `{ComputedRef<boolean>}` `True` if the form has any error
@@ -116,7 +116,7 @@ type Form = {
 }
 ```
 
-Listed as follows are descriptions of all the properties and their use case:
+Listed as follows is a description of all the properties and their use case:
 
 - `$uid` `{number}` The unique id of the field. For dynamic forms, this can be used as the `key` attribute in `v-for`
 - `$value` `{any}` The current field's value. Intended to be used together with `v-model`
@@ -124,7 +124,7 @@ Listed as follows are descriptions of all the properties and their use case:
 - `$rawErrors` `{(string | null)[]}` The field's raw error messages one for each rule and `null` if there is no error
 - `$hasError` `{boolean}` `True` while the field has any errors
 - `$validating` `{boolean}` `True` while the field has any pending rules
-- `$touched` `{boolean}` `True` if the field is touched. In most cases, this value should be set together with the `blur` event. Either through `$validate` or manually
+- `$touched` `{boolean}` `True` if the field is touched. In most cases, this value should be set together with the `blur` event. Either through [`$validate`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#validateoptions) or manually
 - `$dirty` `{boolean}` `True` if the `$value` of the field has changed at least once
 - `$validate` `{function}` Validate the field
 
@@ -169,7 +169,7 @@ Validate all fields.
 
 Reset all fields to their default value or pass an object to set specific values.
 
-- `formData` `{ object }` `FormData` to set specific values. It has the same structure as the object passed to `useValidation`
+- `formData` `{object}` `FormData` to set specific values. It has the same structure as the object passed to [`useValidation`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation/_edit#usevalidation-takes-the-following-parameters)
   - Default\
     `undefined`\
      Meaning use the default values
