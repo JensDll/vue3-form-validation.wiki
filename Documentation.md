@@ -107,7 +107,7 @@ type TransformedField<T> = {
 }
 ```
 
-Given the data of the previous example, that would result in the structure below:
+Given the data of the previous example, this would result in the structure below:
 
 ```ts
 type Form = {
