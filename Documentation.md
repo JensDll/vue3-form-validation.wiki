@@ -121,7 +121,7 @@ Listed as follows is a description of all the properties and their use case:
 - `$uid` `{number}` The unique id of the field. For dynamic forms, this can be used as the `key` attribute in `v-for`
 - `$value` `{any}` The current field's value. Intended to be used together with `v-model`
 - `$errors` `{string[]}` A list of validation error messages local to the field without `null` values
-- `$rawErrors` `{(string | null)[]}` The field's raw error messages one for each rule and `null` if there is no error
+- `$rawErrors` `{(string | null)[]}` The field's raw error messages one for each rule and `null` if there is no error. Allows you to check if there is a specific rule with an error instead of any
 - `$hasError` `{boolean}` `True` while the field has any errors
 - `$validating` `{boolean}` `True` while the field has any pending rules
 - `$touched` `{boolean}` `True` if the field is touched. In most cases, this value should be set together with the `blur` event. Either through [`$validate`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#validateoptions) or manually
