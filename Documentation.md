@@ -433,7 +433,7 @@ server calls but still give frequent feedback.
 
 # TypeScript Support
 
-For type inference inside of `useValidation` make sure to define the structure of your `formData`
+For type inference in `useValidation` make sure to define the structure of your `formData`
 upfront and pass it as the generic parameter `FormData`.
 Fields have to be annotated by the `Field` type:
 
