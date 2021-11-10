@@ -471,7 +471,7 @@ form.field.extra // 'foo'
 form.field.stuff // 42
 ```
 
-To extend the default `VBFs` there is a global `interface` that needs to be defined.
+To extend the default `VBFs` you need to define a global `interface`.
 
 Either in a global definition file `global.d.ts`:
 
