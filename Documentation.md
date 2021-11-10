@@ -130,6 +130,8 @@ Listed as follows is a description of all the properties and their use case:
 
 ### `$validate([options])`
 
+Validate the field.
+
 - `options` `{object}` Options to use for validation
   - `setTouched` `{boolean}` Set the field touched when called
     - Default\
@@ -145,7 +147,7 @@ Listed as follows is a description of all the properties and their use case:
 
 Validate all fields.
 
-- `options` `{object}` Options to use for validation.
+- `options` `{object}` Options to use for validation
   - `names` `{string[]}` A list of field names to validate. Names are taken from the properties in the `formData`
     - Default\
       `undefined`\
