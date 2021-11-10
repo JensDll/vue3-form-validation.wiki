@@ -91,7 +91,7 @@ type Field<T> = {
 - `errors` `{ComputedRef<string[]>}` All current validation error messages
 - `hasError` `{ComputedRef<boolean>}` `True` if the form has any error
 
-`Form` is a reactive object with identical structure as the `formData` input but with added metadata to every field. All objects with a `$value` are converted to an object of the following type:
+`Form` is a reactive object with identical structure as the `formData` input but with added metadata to every field. All objects with a `$value` property are converted to an object of the following type:
 
 ```ts
 type TransformedField<T> = {
