@@ -130,8 +130,6 @@ Listed as follows is a description of all the properties and their use case:
 
 ### `$validate([options])`
 
-Validate the field.
-
 - `options` `{object}` Options to use for validation
   - `setTouched` `{boolean}` Set the field touched when called
     - Default\
