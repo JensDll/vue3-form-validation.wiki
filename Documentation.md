@@ -409,7 +409,7 @@ Only validate after calling `$validate` or `validateFields`.
 Rules can be extended further by adding a debounce duration.
 It will delay invoking `rule` until after `duration` milliseconds have elapsed.
 Were the rule to be called again in that time frame, only the last attempt is
-considered. Take the [following example](https://stackblitz.com/github/JensDll/vue3-form-validation/tree/main/packages/examples?file=src%2Fpages%2FSignupForm.vue):
+considered. Take the [following example](https://stackblitz.com/github/JensDll/vue3-form-validation/tree/main/packages/examples?file=src%2Fpages%2FSignupForm.vue&title=Form%20Validation%20Examples):
 
 ```ts
 useValidation({
