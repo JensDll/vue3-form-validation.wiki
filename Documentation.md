@@ -288,6 +288,10 @@ This is done through `ValidationBehaviorFunctions` (`VBF`). By default, `useVali
 to execute every field's rule whenever the `$value` property changes. That is where `VBFs` come into play.
 The following diagram summarizes the validation steps:
 
+[//]: # "
+https://asciiflow.com/#/share/eJzdVM1KAzEQfpUheOxFQdFeBLEFL3pQBGEv4%2B50E8wmJTvpD6VvIX0an8YnMVmLUrdbW7S4OMwhIZkv33z5mJkwWJDoGq91R2ickhNdMUvEJBHds5PDTiKmYXV0ehxWTBMOm0TAarw%2Bv7Qqk8TUGcKdJBgjp5IcDKyDgxFqTyCxhIyYUqYMEFKJJidoRAmFHIBiscqQCQpiabOAXEKKWgeQlYK1KK3KOsOG2Onu4vPun3f460pFI1yZkX2iygxDVC78%2B%2F1FH%2BwAaERuCs5r6myrZsQbYlkqk0NpCwJlgkMLZGUN4KP1DNKOq7eWvosH0XLsVJ5TfP0L3v%2FIvXuzWa5NZz%2FMRugaLXjo3W6iAJcqq2wRveeIvTPBEp7ONxZd39T1aqkGSxl2jLUwi91hKqPsq%2FVG6lvmOzXoTSj1vDKI4uz5VrbKPRaMZRnHzgdgO3sVczF%2FAzHwfjA%3D)
+"
+
 ```text
                ┌──────────────────────────────────────────────┐
                │ The watcher for $value has detected a change │
