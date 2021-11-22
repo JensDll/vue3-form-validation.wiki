@@ -466,6 +466,30 @@ form.field.extra // 'foo'
 form.field.stuff // 42
 ```
 
+To extend the default `VBFs` (probably not necessary) there is a global interface that needs to be defined.
+
+Either in a global definition file `global.d.ts`:
+
+```ts
+interface UseValidation_CustomValidationBehaviorFunctions {
+  change: any
+  force: any
+}
+```
+
+Or inside a declare global block within a module, e.g. `main.ts` of your Vue app:
+
+```ts
+declare global {
+  interface UseValidation_CustomValidationBehaviorFunctions {
+    change: any
+    force: any
+  }
+}
+```
+
+The keys of the interface are appending to the default validation behavior string and need to be implemented in `createValidation`.
+
 ## Caveats
 
 The parameter type for inline `VBFs` can not be inferred:
