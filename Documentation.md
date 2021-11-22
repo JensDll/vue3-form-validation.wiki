@@ -472,8 +472,7 @@ Either in a global definition file `global.d.ts`:
 
 ```ts
 interface UseValidation_CustomValidationBehaviorFunctions {
-  change: any
-  force: any
+  someName: any
 }
 ```
 
@@ -482,8 +481,7 @@ Or inside a declare global block within a module, e.g. `main.ts` of your Vue app
 ```ts
 declare global {
   interface UseValidation_CustomValidationBehaviorFunctions {
-    change: any
-    force: any
+    someName: any
   }
 }
 ```
