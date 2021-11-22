@@ -8,7 +8,7 @@ yarn add vue3-form-validation
 npm install vue3-form-validation
 ```
 
-Configure the default validation behavior in `createValidation` and pass it to the app:
+Configure the validation through `createValidation` and pass it to the app:
 
 ```ts
 import { createValidation } from 'vue3-form-validation'
@@ -367,7 +367,7 @@ useValidation({
 })
 ```
 
-The above validation behaviors are available by default.
+The above validation behaviors are available by default and should succumb most use cases:
 
 ### `Aggressive`
 
@@ -376,7 +376,7 @@ after calling `validateFields`, and after `$validate`.
 
 ### `Change`
 
-Like `aggressive`, but will not trigger after `$validate`.
+Like `aggressive`, but the validation will not trigger after `$validate`.
 
 ### `Lazy`
 
