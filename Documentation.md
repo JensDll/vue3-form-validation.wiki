@@ -367,7 +367,7 @@ useValidation({
 })
 ```
 
-The above validation behaviors are available by default and should succumb most use cases:
+The above validation behaviors are available by default and should serve most use cases:
 
 ### `Aggressive`
 
