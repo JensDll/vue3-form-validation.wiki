@@ -466,27 +466,28 @@ form.field.extra // 'foo'
 form.field.stuff // 42
 ```
 
-To extend the default `VBFs` (probably not necessary) there is a global interface that needs to be defined.
+To extend the default `VBFs` (probably not necessary) there is a special interface that needs to be declared.
 
-Either in a global definition file `global.d.ts`:
-
-```ts
-interface UseValidation_CustomValidationBehaviorFunctions {
-  someName: any
-}
-```
-
-Or inside a declare global block within a module, e.g. `main.ts` of your Vue app:
+Somewhere in your project put the following in a `.ts` or `.d.ts` file:
 
 ```ts
-declare global {
-  interface UseValidation_CustomValidationBehaviorFunctions {
-    someName: any
+declare module 'vue3-form-validation' {
+  export interface CustomValidationBehaviorFunctions {
+    example: any
   }
 }
 ```
 
-The keys of the interface are appending to the default validation behavior string and need to be implemented in `createValidation`.
+The keys of the interface are appending to the default validation behavior string and need to be implemented in `createValidation`:
+
+```ts
+createValidation({
+  defaultValidationBehavior: 'example',
+  validationBehavior: {
+    example: () => true
+  }
+})
+```
 
 ## Caveats
 
