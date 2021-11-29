@@ -168,7 +168,7 @@ Validate all fields.
 
 Reset all fields to their default value or pass an object to set specific values.
 
-- `formData` `{object}` `FormData` to set specific values. It has the same structure as the object passed to [`useValidation`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation/_edit#usevalidation-takes-the-following-parameters)
+- `formData` `{object}` `FormData` to set specific values. It has the same structure as the object passed to [`useValidation`](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#usevalidation-takes-the-following-parameters)
   - Default\
     `undefined`\
      Meaning use the default values
