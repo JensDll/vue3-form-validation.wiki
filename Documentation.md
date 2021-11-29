@@ -367,7 +367,7 @@ useValidation({
 })
 ```
 
-The above validation behaviors are available by default and should serve most use cases:
+All of the above validation behaviors are available by default (extending the defaults should be not be necessary in most cases):
 
 ### `Aggressive`
 
@@ -466,13 +466,11 @@ form.field.extra // 'foo'
 form.field.stuff // 42
 ```
 
-To extend the default `VBFs` (probably not necessary) there is a special interface that needs to be declared.
-
-Somewhere in your project put the following in a `.ts` or `.d.ts` file:
+To extend the default `VBFs` (probaly not necessary) there is a special interface that needs to be declared. Somewhere in your project put the following in a `.ts` or `.d.ts` file:
 
 ```ts
 declare module 'vue3-form-validation' {
-  export interface CustomValidationBehaviorFunctions {
+  interface CustomValidationBehaviorFunctions {
     example: any
   }
 }
