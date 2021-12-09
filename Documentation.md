@@ -136,7 +136,7 @@ Listed as follows is a description of all the properties and their use case:
   - `force` `{boolean}` Validate with the `force` flag set (see [validation behavior](https://github.com/JensDll/vue3-form-validation/wiki/Documentation#validation-behavior))
     - Default\
       `true`
-- Returns: `{void}`
+- Returns: `{Promise<void>}` A `Promise` that is pending until every asynchronous rule is done validating (or resolve directly for synchronous rules)
 
 ## `useValidation` exposes the following methods
 
