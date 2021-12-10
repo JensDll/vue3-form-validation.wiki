@@ -467,9 +467,9 @@ To extend the default `VBFs` there is a special interface that needs to be decla
 ```ts
 declare module 'vue3-form-validation' {
   interface CustomValidationBehaviorFunctions {
+    change: any
     lazy: any
     lazier: any
-    change: any
     submit: any
   }
 }
