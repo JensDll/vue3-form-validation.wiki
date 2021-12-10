@@ -14,7 +14,12 @@ Configure the validation through `createValidation` and pass it to the app:
 import { createValidation } from 'vue3-form-validation'
 
 const validation = createValidation({
-  defaultValidationBehavior: 'lazier'
+  defaultValidationBehavior: 'lazy',
+  validationBehavior: {
+    change: ({ force }) => !force,
+    lazy: ({ touched }) => touched,
+    submit: ({ submit, hasError }) => submit || hasError
+  }
 })
 
 app.use(validation)
