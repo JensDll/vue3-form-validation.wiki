@@ -335,13 +335,11 @@ can be registered globally in `createValidation`:
 const validation = createValidation({
   defaultValidationBehavior: 'lazier',
   validationBehavior: {
-    aggressive: () => true,
     change: ({ force }) => !force,
     lazy: ({ touched }) => touched,
     lazier: ({ force, touched, submit, hasError }) =>
       force || submit || (touched && hasError),
-    submit: ({ submit, hasError }) => submit || hasError,
-    force: ({ force, submit }) => force || submit
+    submit: ({ submit, hasError }) => submit || hasError
   }
 })
 
@@ -367,16 +365,11 @@ useValidation({
 })
 ```
 
-All of the above validation behaviors are available by default (extending the defaults should not be necessary in most cases):
-
-### `Aggressive`
-
-The validation will trigger on change of `$value`,
-after calling `validateFields`, and after `$validate`.
+You can name the behaviors whatever you like. Below is a description of the examples above:
 
 ### `Change`
 
-Like `aggressive`, but the validation will not trigger after `$validate`.
+The validation will trigger on change of `$value` and after calling `validateFields`.
 
 ### `Lazy`
 
@@ -390,10 +383,6 @@ Afterwards, the behavior goes back to being `lazy`.
 ### `Submit`
 
 The validation is first triggered after calling `validateFields` and then only if there is an error.
-
-### `Force`
-
-Only validate after calling `$validate` or `validateFields`.
 
 ## Debounce the execution of a rule
 
@@ -466,23 +455,32 @@ form.field.extra // 'foo'
 form.field.stuff // 42
 ```
 
-To extend the default `VBFs` (probaly not necessary) there is a special interface that needs to be declared. Somewhere in your project put the following in a `.ts` or `.d.ts` file:
+## Validation Behavior
+
+To extend the default `VBFs` there is a special interface that needs to be declared. Somewhere in your project put the following in a `.ts` or `.d.ts` file:
 
 ```ts
 declare module 'vue3-form-validation' {
   interface CustomValidationBehaviorFunctions {
-    example: any
+    lazy: any
+    lazier: any
+    change: any
+    submit: any
   }
 }
 ```
 
-The keys of the interface are appending to the default validation behavior string and need to be implemented in `createValidation`:
+The keys of the interface need to be implemented in `createValidation`:
 
 ```ts
 createValidation({
-  defaultValidationBehavior: 'example',
+  defaultValidationBehavior: 'lazier',
   validationBehavior: {
-    example: () => true
+    change: ({ force }) => !force,
+    lazy: ({ touched }) => touched,
+    lazier: ({ force, touched, submit, hasError }) =>
+      force || submit || (touched && hasError),
+    submit: ({ submit, hasError }) => submit || hasError
   }
 })
 ```
